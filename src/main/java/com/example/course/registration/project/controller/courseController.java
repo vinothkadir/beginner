@@ -3,7 +3,9 @@ package com.example.course.registration.project.controller;
 import com.example.course.registration.project.model.course;
 import com.example.course.registration.project.model.courseRegistory;
 import com.example.course.registration.project.service.courseService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,6 +19,10 @@ public class courseController {
     @GetMapping("/courses")
     public List<course> getCourses(){
         return st_service.getCourses();
+    }
+    @GetMapping("/csrf-token")
+    public CsrfToken getcsrftoken(HttpServletRequest request) {
+        return (CsrfToken) request.getAttribute("_csrf");
     }
 
     @PostMapping("/add/courses")
